@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "avito-iphone-monitor"
+version = "1.0.0"
+description = "Telegram-бот мониторинга выгодных объявлений iPhone на Avito"
+requires-python = ">=3.11"
+readme = "README.md"
+
+[tool.setuptools]
+packages = ["app", "app.bot", "app.bot.handlers", "app.services", "app.storage", "app.utils"]
+
+# --------------------------------------------------------------------------- #
+#                                    ruff                                     #
+# --------------------------------------------------------------------------- #
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["app", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RET", "ASYNC", "PLC", "PLW", "N"]
+ignore = [
+    "E501",    # длину строк держим в разумных рамках, но не фанатично
+    "B008",    # «default call» — не актуально для этого проекта
+    "SIM108",  # тернарники не всегда читаемее
+    "N818",    # имена исключений с суффиксом Error — осознанно
+    "PLR0913", # много аргументов у конструктора воркера — осознанно
+    "PLC0415", # локальные импорты для устранения циклов (models <-> analyzer)
+    "ASYNC109",# timeout-параметр у async-функций — часть публичного API
+    "UP042",   # str+Enum удобнее StrEnum для JSON-сериализации в SQLite
+    "PLW0603", # global в setup_logging — контролируемый singleton
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["PLC0415", "SLF001", "S101", "PLR2004", "PLW0108"]
+"app/bot/handlers/*" = ["PLC0415"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+# --------------------------------------------------------------------------- #
+#                                    mypy                                     #
+# --------------------------------------------------------------------------- #
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = false
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+strict_equality = true
+ignore_missing_imports = true
+plugins = []
+exclude = ["tests/", "\\.venv"]
+
+[[tool.mypy.overrides]]
+module = ["aiogram.*", "curl_cffi.*", "bs4.*", "lxml.*", "aiosqlite.*"]
+ignore_missing_imports = true
+
+# --------------------------------------------------------------------------- #
+#                                  pytest                                     #
+# --------------------------------------------------------------------------- #
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
