@@ -1,4 +1,4 @@
-.PHONY: install run test lint fmt types docker-up docker-down logs clean
+.PHONY: install run check start test lint fmt types docker-up docker-down logs clean
 
 install:
 	python -m venv .venv
@@ -7,6 +7,12 @@ install:
 
 run:
 	.venv/bin/python -m app.main
+
+check:
+	.venv/bin/python -m app.doctor
+
+start:
+	./start.sh
 
 test:
 	.venv/bin/python -m pytest -q

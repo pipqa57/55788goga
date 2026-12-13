@@ -28,7 +28,22 @@ app/
 └── utils/                    # logging (ротация) + retry (backoff, jitter)
 ```
 
-## Быстрый старт (локально)
+## Быстрый старт (в один клик)
+
+```bash
+./start.sh            # Linux / macOS
+start.bat             # Windows (двойной клик)
+```
+
+Скрипт сам создаст `.venv`, поставит зависимости, создаст `.env`,
+проверит конфигурацию (`app.doctor`) и запустит бота.
+Флаги: `--check` (только диагностика), `--reinstall` (переустановить зависимости).
+
+**Пошаговая инструкция для новичка — [INSTALL.md](INSTALL.md)**
+(бот у @BotFather, свой Telegram ID, Windows/macOS/Linux/VPS/Docker, привязка
+группы, разбор типичных ошибок).
+
+### Вручную
 
 ```bash
 python3.11 -m venv .venv && source .venv/bin/activate
@@ -38,7 +53,7 @@ python -m app.doctor          # офлайн-проверка конфига, Б
 python -m app.main
 ```
 
-## Запуск в Docker
+### В Docker
 
 ```bash
 cp .env.example .env
