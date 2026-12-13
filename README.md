@@ -78,7 +78,7 @@ PROXY_LIST=
 ## Проверки
 
 ```bash
-python -m pytest -q      # 129 тестов
+python -m pytest -q      # 142 теста
 python -m mypy app       # строгая типизация
 python -m ruff check app tests
 ```

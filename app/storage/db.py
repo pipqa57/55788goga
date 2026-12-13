@@ -37,50 +37,15 @@ from app.models import (
     to_unix,
     utcnow,
 )
+from app.services.deal_analyzer import DEFAULT_STOP_WORDS as ANALYZER_DEFAULT_STOP_WORDS
 from app.utils.logging import get_logger
 
 log = get_logger(__name__)
 
 SCHEMA_VERSION: Final[int] = 1
 
-DEFAULT_STOP_WORDS: Final[tuple[str, ...]] = (
-    "на запчасти",
-    "запчасти",
-    "под восстановление",
-    "не включается",
-    "не работает",
-    "разбит",
-    "разбитый",
-    "трещина",
-    "треснул",
-    "icloud",
-    "айклауд",
-    "заблокирован",
-    "mdm",
-    "байпас",
-    "bypass",
-    "копия",
-    "реплика",
-    "демо",
-    "фейк",
-    "fake",
-    "r-sim",
-    "rsim",
-    "нет face id",
-    "не работает true tone",
-    "true tone",
-    "чехол",
-    "стекло",
-    "коробка от",
-    "пустая коробка",
-    "зарядка",
-    "кабель",
-    "ремонт",
-    "выкуп",
-    "скупка",
-    "обмен",
-    "barter",
-)
+#: Единый источник стоп-слов по умолчанию — анализатор выгодности.
+DEFAULT_STOP_WORDS: Final[tuple[str, ...]] = ANALYZER_DEFAULT_STOP_WORDS
 
 _MIGRATION_V1: Final[str] = """
 CREATE TABLE IF NOT EXISTS schema_migrations (
