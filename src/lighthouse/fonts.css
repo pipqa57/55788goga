@@ -1,0 +1,15 @@
+/* Old sea charts set the names of waters in slanted Caslon-style letters. */
+@font-face {
+  font-family: "Libre Caslon Text";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/libre-caslon-text/files/libre-caslon-text-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/libre-caslon-text/files/libre-caslon-text-latin-400-italic.woff2") format("woff2");
+}

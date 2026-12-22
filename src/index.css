@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* Room for larger type: neither a phone upright nor one on its side */
+@custom-variant tall (@media (min-width: 40rem) and (min-height: 32rem));
+/* A phone on its side */
+@custom-variant short (@media (orientation: landscape) and (max-height: 31.99rem));
+
+@font-face {
+  font-family: "Jost Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/jost/files/jost-latin-wght-normal.woff2") format("woff2");
+}
+
+@theme {
+  --font-chart: "Libre Caslon Text", "Iowan Old Style", Georgia, serif;
+  /* Geometric capitals, as on ski posters of the 1930s */
+  --font-poster: "Jost Variable", Futura, "Century Gothic", sans-serif;
+
+  --color-ink: #1b2e43;
+  --color-paper: #fffdf9;
+  --color-lacquer: #b92f27;
+  --color-lacquer-deep: #98241d;
+
+  --animate-drop: drop 0.9s cubic-bezier(0.22, 1.15, 0.4, 1) both;
+  --animate-wipe: wipe 0.42s ease-out both;
+
+  @keyframes drop {
+    from {
+      transform: translateY(-115%) rotate(-7deg);
+    }
+    60% {
+      transform: translateY(0) rotate(2.2deg);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes wipe {
+    to {
+      opacity: 0;
+    }
+  }
+}
+
+/* A gift tag: two corners cut off, and a hole for the string. */
+.tag {
+  --cut: 1.1rem;
+  clip-path: polygon(
+    var(--cut) 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    0 100%,
+    0 var(--cut)
+  );
+  mask: radial-gradient(circle at 50% 0.85rem, transparent 0.22rem, #000 0.25rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-drop {
+    animation: none;
+  }
+}
